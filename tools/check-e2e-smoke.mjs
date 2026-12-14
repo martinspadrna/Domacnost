@@ -1832,6 +1832,9 @@ async function run() {
           modalSurface: Boolean(modalStyle && parseFloat(modalStyle.borderTopLeftRadius) >= 18 && /auto|scroll/.test(modalStyle.overflowY) && modalStyle.overscrollBehaviorY === 'contain'),
           modalFitsMobile: Boolean(modal && modal.getBoundingClientRect().width <= window.innerWidth && modal.getBoundingClientRect().height <= window.innerHeight),
           backdropMobileSheet: Boolean(backdropStyle && ['flex-end', 'end'].includes(backdropStyle.alignItems)),
+          backdropAlignDebug: backdropStyle?.alignItems || 'none',
+          viewportWidthDebug: window.innerWidth,
+          viewportMediaDebug: matchMedia('(max-width:720px)').matches,
           headLayout: Boolean(headStyle && headStyle.display === 'grid' && headStyle.position === 'sticky'),
           actionsStickyRail: Boolean(actionsStyle && actionsStyle.position === 'sticky' && /auto|scroll/.test(actionsStyle.overflowX)),
           doneRowSurface: Boolean(rowStyle && rowStyle.display === 'grid' && parseFloat(rowStyle.borderTopLeftRadius) >= 16),
@@ -1849,7 +1852,7 @@ async function run() {
     if (!shoppingDoneValue.backdrop) { fail('Nakup Hotovo modal nepouziva spolecny app-modal-backdrop.'); shoppingDoneOk = false; }
     if (!shoppingDoneValue.modalSurface) { fail('Nakup Hotovo modal nema novy povrch a vnitrni scroll.'); shoppingDoneOk = false; }
     if (!shoppingDoneValue.modalFitsMobile) { fail('Nakup Hotovo modal presahuje mobilni viewport.'); shoppingDoneOk = false; }
-    if (!shoppingDoneValue.backdropMobileSheet) { fail('Nakup Hotovo modal nedrzi mobilni sheet u spodni hrany.'); shoppingDoneOk = false; }
+    if (!shoppingDoneValue.backdropMobileSheet) { fail('Nakup Hotovo modal nedrzi mobilni sheet u spodni hrany (' + JSON.stringify({ align: shoppingDoneValue.backdropAlignDebug, width: shoppingDoneValue.viewportWidthDebug, mobileMedia: shoppingDoneValue.viewportMediaDebug }) + ').'); shoppingDoneOk = false; }
     if (!shoppingDoneValue.headLayout) { fail('Nakup Hotovo modal nema spolecnou sticky hlavicku.'); shoppingDoneOk = false; }
     if (!shoppingDoneValue.actionsStickyRail) { fail('Nakup Hotovo modal nema sticky modalni akce.'); shoppingDoneOk = false; }
     if (!shoppingDoneValue.doneRowSurface) { fail('Nakup Hotovo polozky nemaji sjednoceny seznamovy povrch.'); shoppingDoneOk = false; }
@@ -3053,6 +3056,9 @@ async function run() {
           modalSurface: Boolean(modalStyle && parseFloat(modalStyle.borderTopLeftRadius) >= 18 && /auto|scroll/.test(modalStyle.overflowY) && modalStyle.overscrollBehaviorY === 'contain'),
           modalFitsMobile: Boolean(modal && modal.getBoundingClientRect().width <= window.innerWidth && modal.getBoundingClientRect().height <= window.innerHeight),
           backdropMobileSheet: Boolean(backdropStyle && ['flex-end', 'end'].includes(backdropStyle.alignItems)),
+          backdropAlignDebug: backdropStyle?.alignItems || 'none',
+          viewportWidthDebug: window.innerWidth,
+          viewportMediaDebug: matchMedia('(max-width:720px)').matches,
           headLayout: Boolean(headStyle && headStyle.display === 'grid' && headStyle.position === 'sticky'),
           actionsStickyRail: Boolean(actionsStyle && actionsStyle.position === 'sticky' && /auto|scroll/.test(actionsStyle.overflowX) && actionsStyle.flexWrap === 'nowrap'),
           formSingleColumn: Boolean(formGridStyle && formGridStyle.gridTemplateColumns.trim().split(/\\s+/).length === 1)
@@ -3070,7 +3076,7 @@ async function run() {
     if (modalValue.fuelFields < 4) { fail('Garage modal nema zakladni pole tankovani.'); modalOk = false; }
     if (!modalValue.modalSurface) { fail('Garage modal nema sjednoceny modalni povrch a vnitrni scroll.'); modalOk = false; }
     if (!modalValue.modalFitsMobile) { fail('Garage modal presahuje mobilni viewport.'); modalOk = false; }
-    if (!modalValue.backdropMobileSheet) { fail('Modal backdrop na mobilu nedrzi sheet u spodni hrany.'); modalOk = false; }
+    if (!modalValue.backdropMobileSheet) { fail('Modal backdrop na mobilu nedrzi sheet u spodni hrany (' + JSON.stringify({ align: modalValue.backdropAlignDebug, width: modalValue.viewportWidthDebug, mobileMedia: modalValue.viewportMediaDebug }) + ').'); modalOk = false; }
     if (!modalValue.headLayout) { fail('Modal hlavicka nema sticky grid layout.'); modalOk = false; }
     if (!modalValue.actionsStickyRail) { fail('Modalni akce nemaji sticky mobilni rail.'); modalOk = false; }
     if (!modalValue.formSingleColumn) { fail('Modalni formular neni na mobilu jednosloupcovy.'); modalOk = false; }
