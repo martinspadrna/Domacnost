@@ -1,4 +1,10 @@
 {
   "buildCommand": "npm run check",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "crons": [
+    {
+      "path": "/api/cron/supabase-health",
+      "schedule": "15 7 * * *"
+    }
+  ]
 }
