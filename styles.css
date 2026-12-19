@@ -16843,6 +16843,8 @@ html .calendar-day.outside-month { opacity: 1; }
   .record-conflict-row { align-items: stretch; flex-direction: column; }
   .record-conflict-row .item-actions { width: 100%; }
   .record-conflict-row .item-actions button { flex: 1; }
+}
+@media (max-width: 899px), (pointer: coarse) {
   /* v599: 20/22px share-removal controls were too small for a finger. */
   .subscription-share-list .static-chip,
   .subscription-person-service-chip {
