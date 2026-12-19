@@ -5177,8 +5177,8 @@ textarea {
   cursor: pointer;
 }
 .shopping-check-btn.checked {
-  border-color: #22c55e;
-  background: #22c55e;
+  border-color: #087b3f;
+  background: #087b3f;
   color: white;
 }
 .shopping-listonic-copy { min-width: 0; }
@@ -6378,7 +6378,7 @@ svg.anime-module-svg .anime-icon-line {
   border: 0;
   border-radius: 999px;
   background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
+  color: var(--bad);
   font-weight: 900;
 }
 
@@ -16823,6 +16823,17 @@ html .reading-meter-balance.warn strong, html .readings-cost-card b.warn {
 }
 html .subscription-pay-row.paid b { color: var(--good); }
 html:not([data-theme="dark"]) .subscription-debtor-name { color: #805000 !important; }
+
+/* Small edit controls must retain a contrasting surface in both themes. */
+html[data-theme] .tiny-ghost-btn {
+  color: var(--text);
+  background: var(--readable-field);
+  border-color: var(--line);
+}
+html[data-theme] .tiny-ghost-btn:hover {
+  color: var(--text);
+  background: var(--readable-surface);
+}
 html .consumption-chart-head span, html .shopping-kind-heading em { opacity: 1; }
 html .shopping-listonic-item.done, html .notebook-task-card.done { opacity: 1; }
 /* Fade the surface of adjacent-month days, not the text inside them. */

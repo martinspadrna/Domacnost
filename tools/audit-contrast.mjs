@@ -17,7 +17,13 @@ export function auditTextContrast() {
   const ratio = (a, b) => { a = lum(a); b = lum(b); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
   const issues = []; let checked = 0;
   const scan = (el, text, placeholder = false) => {
-    if (!text.trim() || !/[\p{L}\p{N}]/u.test(text) || el.closest('canvas,script,style,[aria-hidden="true"],.sr-only,option,[disabled]')) return;
+    if (!text.trim() || el.closest('canvas,script,style,[aria-hidden="true"],.sr-only,option,[disabled]')) return;
+    const textContent = /[\p{L}\p{N}]/u.test(text);
+    // Monochrome control glyphs (edit, close, arrows) convey an action too.
+    // Color emoji are rasterized independently of CSS color and cannot be
+    // measured with this foreground-color calculation.
+    const controlGlyph = !textContent && !!el.closest('button,[role="button"]') && !/\p{Extended_Pictographic}/u.test(text);
+    if (!textContent && !controlGlyph) return;
     const svgText = el instanceof SVGElement;
     if (svgText && !['text', 'tspan'].includes(el.tagName.toLowerCase())) return;
     const s = getComputedStyle(el), r = el.getBoundingClientRect();
@@ -41,7 +47,8 @@ export function auditTextContrast() {
     const contrast = Math.min(...backgrounds.map(b => ratio(over(fg, b), b)));
     const large = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && Number(s.fontWeight) >= 700);
     checked++;
-    if (contrast + .02 < (large ? 3 : 4.5)) issues.push({ text: text.trim().slice(0, 65), tag: el.tagName, cls: svgText ? el.getAttribute('class') : el.className, parent: el.parentElement?.getAttribute('class'), color: foreground, bg: backgrounds[0].slice(0, 3).map(Math.round), ratio: +contrast.toFixed(2), minimum: large ? 3 : 4.5 });
+    const minimum = large || controlGlyph ? 3 : 4.5;
+    if (contrast + .02 < minimum) issues.push({ text: text.trim().slice(0, 65), tag: el.tagName, cls: svgText ? el.getAttribute('class') : el.className, parent: el.parentElement?.getAttribute('class'), color: foreground, bg: backgrounds[0].slice(0, 3).map(Math.round), ratio: +contrast.toFixed(2), minimum });
   };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) scan(walker.currentNode.parentElement, walker.currentNode.textContent);
