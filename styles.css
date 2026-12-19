@@ -16844,3 +16844,24 @@ html .calendar-day.outside-month { opacity: 1; }
   .record-conflict-row .item-actions { width: 100%; }
   .record-conflict-row .item-actions button { flex: 1; }
 }
+@media (max-width: 899px), (pointer: coarse) {
+  /* v599: 20/22px share-removal controls were too small for a finger. */
+  .subscription-share-list .static-chip,
+  .subscription-person-service-chip {
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .subscription-share-list .static-chip button,
+  .subscription-person-service-chip button {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    color: var(--bad);
+    font-size: 1.125rem;
+  }
+}

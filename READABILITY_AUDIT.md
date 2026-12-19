@@ -34,3 +34,11 @@ Uživatel schválil publikování a nasazení. PR #86: https://github.com/martin
 ## Doplnění v0.1_598
 
 v597 je nasazena, PR i MAIN CI prošly (412 variant, 31634 vzorků, 0 nálezů). Přímá vizuální kontrola produkčních Financí navíc odhalila světlý symbol úpravy šablony na světlém tlačítku. Malá tlačítka tiny-ghost-btn nyní používají kontrastní podklad podle tématu; audit zahrnuje i monochromatické ovládací symboly s minimem 3:1. Barevné emoji nejsou měřitelné pomocí CSS barvy textu. Před nasazením v598 musí znovu projít úplné CI.
+
+## Mobilní kontrola v0.1_599
+
+v598 byla následně nasazena přes PR #87 na MAIN `65f0d2b87c4014fa8b3d2be028b80172f339e89e`, Vercel `dpl_GmE756v85LFAm5wBfdcefEWfYTAk` READY. PR i MAIN CI prošly; audit 32804 vzorků ve 412 variantách bez nálezů.
+
+V cloudovém prohlížeči byl zkontrolován produkční vzhled při šířkách 360 a 390 px: přehledy, navigace, formuláře a záložky modulů. V 51 zaznamenaných variantách nebylo zjištěno přetékání celé stránky, neúmyslné oříznutí ovládacích prvků ani viditelné formulářové pole s písmem pod 16 px. Vodorovné posouvání kalendáře, hodinové předpovědi a záložek je omezené na jejich vlastní kontejnery.
+
+Nalezená drobnost: skutečná tlačítka pro odebrání sdílení/služby v Předplatném měla jen 20/22 px. v599 jim v mobilním rozložení do 899 px nebo při primárním dotykovém ovládání dává plochu 44 × 44 px a dovoluje obalovým štítkům zalamovat obsah. To pokrývá také telefon naležato. Nativní checkboxy se posuzují spolu s klikacím popiskem; nejde o stejný případ jako samostatný 20px křížek. Bez zásahu do dat nebo chování akcí. Fyzický iOS Safari a softwarová klávesnice nebyly touto kontrolou emulovány.
