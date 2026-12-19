@@ -8619,11 +8619,11 @@ html[data-icon-theme="isometric-micro"] .module-theme-icon .icon-line,
 }
 
 .finance-account-balance-card.good b {
-  color: #16a34a;
+  color: var(--good);
 }
 
 .finance-account-balance-card.bad b {
-  color: #e11d48;
+  color: var(--bad);
 }
 
 .finance-account-balance-card.muted b {
@@ -8689,7 +8689,7 @@ html[data-icon-theme="isometric-micro"] .module-theme-icon .icon-line,
 .finance-template-panel .tiny-danger-btn:active,
 .finance-template-panel .tiny-danger-btn:focus-visible {
   background: rgba(239, 68, 68, 0.16);
-  color: #ef4444;
+  color: var(--bad);
 }
 
 @media (max-width: 480px) {
@@ -8903,7 +8903,7 @@ form[data-busy="true"] button[type="submit"] {
 .finance-template-panel .tiny-danger-btn:active,
 .finance-template-panel .tiny-danger-btn:focus-visible {
   background: rgba(239, 68, 68, 0.18) !important;
-  color: #ef4444 !important;
+  color: var(--bad) !important;
 }
 
 .finance-item-top {
@@ -9412,7 +9412,7 @@ form[data-busy="true"] button[type="submit"] {
 }
 
 .danger-text {
-  color: #fecaca;
+  color: var(--bad);
 }
 
 /* Domácnost+ v.0.1_246 – Předplatné: chytré platby a stabilní měsíc */
@@ -9647,9 +9647,9 @@ form[data-busy="true"] button[type="submit"] {
   color: var(--muted);
   text-align: right;
 }
-.reading-meter-balance.good strong { color: #16A34A; }
-.reading-meter-balance.warn strong { color: #D97706; }
-.reading-meter-balance.danger strong { color: #DC2626; }
+.reading-meter-balance.good strong { color: var(--good); }
+.reading-meter-balance.warn strong { color: var(--warn); }
+.reading-meter-balance.danger strong { color: var(--bad); }
 .readings-kpi-grid {
   margin-bottom: 8px;
 }
@@ -10315,9 +10315,9 @@ form[data-busy="true"] button[type="submit"] {
   color: var(--muted);
   line-height: 1.35;
 }
-.readings-cost-card b.good { color: #16A34A; }
-.readings-cost-card b.warn { color: #D97706; }
-.readings-cost-card b.danger { color: #DC2626; }
+.readings-cost-card b.good { color: var(--good); }
+.readings-cost-card b.warn { color: var(--warn); }
+.readings-cost-card b.danger { color: var(--bad); }
 .compact-subheader {
   margin-top: 8px;
 }
@@ -16729,6 +16729,104 @@ button[data-busy-submit="true"]::before {
   font-style: normal;
   font-size: .86rem;
 }
+
+/* v597: readable foregrounds on the actual light/dark surfaces.
+   Keep decorative accents separate from text and action backgrounds. */
+:root {
+  --muted: #38445a;
+  --muted-2: #465166;
+  --muted-soft: var(--muted-2);
+  --text-muted: var(--muted);
+  --good: #09502a;
+  --warn: #6e4100;
+  --bad: #8f1328;
+  --readable-surface: #f7f9fd;
+  --readable-field: #ffffff;
+  --action-bg: color-mix(in srgb, var(--primary) 35%, #111827);
+  --accent-ink: color-mix(in srgb, var(--primary) 40%, #111827);
+}
+html[data-theme="dark"] {
+  --bg: #0a0e15;
+  --muted: #e0e9f8;
+  --muted-2: #c3cfe2;
+  --muted-soft: var(--muted-2);
+  --text-muted: var(--muted);
+  --good: #75efb3;
+  --warn: #ffdb7b;
+  --bad: #ffc6d1;
+  --readable-surface: #1b2537;
+  --readable-field: #151e2f;
+  --accent-ink: color-mix(in srgb, var(--primary) 40%, #ffffff);
+}
+/* A gradient in --bg made the body's nested linear-gradient invalid for
+   Aqua/Nord/Mono; keep the base a color and accents in the wash tokens. */
+html:not([data-theme="dark"]) { --bg: #f3f5fa; }
+html :is(.consumption-chart, .pool-chart, .readings-line-chart, .garage-line-chart) text,
+html .consumption-bar.empty text {
+  fill: var(--muted);
+  fill-opacity: 1;
+  opacity: 1;
+}
+/* Native input text, placeholders and autofill must use the same theme. */
+html input::placeholder, html textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+html input:autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: inset 0 0 0 1000px var(--readable-field);
+}
+html .primary-btn, html .sidebar-tool-btn.primary,
+html .pool-switcher-chip.active,
+html .calendar-day.today .calendar-day-number {
+  color: #ffffff;
+  background: var(--action-bg) !important; /* replaces legacy accent !important */
+}
+html .primary-btn:hover, html .primary-btn:focus-visible,
+html .sidebar-tool-btn.primary:hover {
+  background: color-mix(in srgb, var(--action-bg) 85%, #111827) !important;
+}
+html .sidebar-nav-row.active, html .nav-item.active,
+html .section-tab.active, html .quick-chip.active {
+  color: var(--accent-ink);
+}
+html .global-action-btn.alerts > span, html .sidebar-tool-btn > em {
+  background: #a51d32;
+  color: #ffffff;
+}
+html .finance-panel .badge {
+  background: var(--readable-surface);
+}
+html .finance-kpi.income strong,
+html .finance-split-card.income .finance-split-head strong {
+  color: var(--good);
+}
+html .finance-kpi.expense strong,
+html .finance-split-card.expense .finance-split-head strong {
+  color: var(--warn);
+}
+html[data-theme] :is(.finance-panel, .finance-template-panel, .inline-edit-card) :is(.input, .select, .textarea, input, select, textarea) {
+  background: var(--readable-field);
+  color: var(--text);
+  -webkit-text-fill-color: var(--text);
+}
+html[data-theme] :is(.finance-panel, .finance-template-panel, .inline-edit-card) :is(.input, .textarea)::placeholder {
+  color: var(--muted);
+  -webkit-text-fill-color: var(--muted);
+}
+html .finance-panel select option {
+  background: var(--readable-field);
+  color: var(--text);
+}
+html .reading-meter-balance.warn strong, html .readings-cost-card b.warn {
+  color: var(--warn);
+}
+html .subscription-pay-row.paid b { color: var(--good); }
+html:not([data-theme="dark"]) .subscription-debtor-name { color: #805000 !important; }
+html .consumption-chart-head span, html .shopping-kind-heading em { opacity: 1; }
+html .shopping-listonic-item.done, html .notebook-task-card.done { opacity: 1; }
+/* Fade the surface of adjacent-month days, not the text inside them. */
+html .calendar-day.outside-month { opacity: 1; }
 
 @media (max-width: 720px) {
   .record-conflict-row { align-items: stretch; flex-direction: column; }

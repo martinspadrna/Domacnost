@@ -29,6 +29,11 @@ jobs:
           E2E_REQUIRED: "1"
         run: npm run check:e2e
 
+      - name: Audit text contrast on mobile and desktop in both themes
+        env:
+          E2E_REQUIRED: "1"
+        run: npm run check:contrast
+
       # Stejný Chrome, fixně zpožděné asset odpovědi, v592 baseline vs aktuální.
       # Benchmark je oddělený od npm check (v lokálním prostředí může chybět Chrome).
       - name: Benchmark Shopping cold code load
