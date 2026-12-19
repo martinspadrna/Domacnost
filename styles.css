@@ -5177,8 +5177,8 @@ textarea {
   cursor: pointer;
 }
 .shopping-check-btn.checked {
-  border-color: #22c55e;
-  background: #22c55e;
+  border-color: #087b3f;
+  background: #087b3f;
   color: white;
 }
 .shopping-listonic-copy { min-width: 0; }
@@ -6378,7 +6378,7 @@ svg.anime-module-svg .anime-icon-line {
   border: 0;
   border-radius: 999px;
   background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
+  color: var(--bad);
   font-weight: 900;
 }
 
