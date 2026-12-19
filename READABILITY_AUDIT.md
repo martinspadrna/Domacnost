@@ -27,4 +27,6 @@ Celý stávající `npm run check` a Chrome E2E zůstávají samostatnými kontr
 
 ## Ověřený výsledek
 
-412 variant, 31606 textových vzorků a 0 nálezů pod stanoveným kontrastem. Odeslání a nasazení čeká na výslovný souhlas.
+Lokální Edge: 412 variant, 31606 textových vzorků a 0 nálezů pod stanoveným kontrastem.
+
+Uživatel schválil publikování a nasazení. PR #86: https://github.com/martinspadrna/Domacnost/pull/86. První PR CI potvrdilo celou statickou pipeline i původní Chrome E2E; kontrastní audit zachytil měření během přechodu barev při rychlém přepínání motivů. Audit nyní čeká na dokončení konečných CSS animací/přechodů do 2 sekund a vypisuje konkrétní nálezy do CI logu. Před nasazením musí projít všechny kroky CI.

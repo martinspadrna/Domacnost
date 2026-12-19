@@ -62,6 +62,12 @@ export async function runContrastAudit(page) {
   const results = [];
   const sample = async (meta) => {
     await evaluate(`document.querySelectorAll('details').forEach(e => e.open = true); document.body.getBoundingClientRect().width`);
+    // Theme changes can leave color/background transitions in flight. Measure
+    // the settled UI, identically on fast CI Chrome and local Edge.
+    await evaluate(`Promise.all(document.getAnimations().filter(a => {
+      const timing = a.effect?.getComputedTiming();
+      return timing && Number.isFinite(timing.endTime) && timing.endTime <= 2000;
+    }).map(a => a.finished.catch(() => {})))`);
     results.push({ ...meta, ...await evaluate('(' + auditTextContrast.toString() + ')()') });
     writeFileSync(new URL('../contrast-audit.json', import.meta.url), JSON.stringify(results, null, 2));
   };
@@ -122,6 +128,9 @@ export async function runContrastAudit(page) {
   writeFileSync(new URL('../contrast-audit.json', import.meta.url), JSON.stringify(results, null, 2));
   const counts = results.map(r => ({ view: `${r.width}/${r.theme}/${r.module}/${r.tab}`, checked: r.checked, failures: r.issues.length }));
   console.log(JSON.stringify(counts));
+  for (const result of results.filter(r => r.issues.length)) {
+    console.log('Contrast findings', JSON.stringify({ width: result.width, theme: result.theme, module: result.module, tab: result.tab, issues: result.issues.slice(0, 5) }));
+  }
   console.log(`Contrast: ${results.reduce((n,r)=>n+r.checked,0)} text samples across ${results.length} views; ${results.reduce((n,r)=>n+r.issues.length,0)} findings.`);
   if (process.env.CONTRAST_STRICT === '1' && results.some(r => r.issues.length)) throw new Error('Text contrast audit failed; see contrast-audit.json');
 }
