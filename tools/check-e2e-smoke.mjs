@@ -725,6 +725,16 @@ function smokeSeedScript() {
       });
     }
   }
+  if (process.env.E2E_CONTRAST === '1') {
+    seed.financeAccounts = [18000, -2000, 0].map((openingBalance, i) => ({
+      id: 'contrast-account-' + i,
+      householdId: seed.household.id,
+      profileId: seed.activeProfileId,
+      name: ['Kladný zůstatek', 'Záporný zůstatek', 'Nulový zůstatek'][i],
+      accountType: 'bank', openingBalance, includeInTotal: true,
+      createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+    }));
+  }
   const auth = {
     access_token: 'e2e-access-token',
     refresh_token: 'e2e-refresh-token',
@@ -904,6 +914,22 @@ async function run() {
     });
     await page.send('Page.enable');
     await page.send('Runtime.enable');
+    // Contrast tests use synthetic records and must never contact cloud services,
+    // weather providers, font CDNs, or telemetry. Only the local static server.
+    if (process.env.E2E_CONTRAST === '1' || process.env.E2E_LOCAL_ONLY === '1') {
+      await page.send('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
+      page.socket.addEventListener('message', (event) => {
+        const message = JSON.parse(event.data);
+        if (message.method !== 'Fetch.requestPaused') return;
+        const { requestId, request } = message.params;
+        const local = new URL(request.url).origin === new URL(url).origin;
+        void page.send(local ? 'Fetch.continueRequest' : 'Fetch.failRequest', local
+          ? { requestId } : { requestId, errorReason: 'BlockedByClient' }).catch(error => {
+          // A reload can cancel the request before the CDP reply arrives.
+          if (!/Invalid InterceptionId/i.test(error.message)) runtimeErrors.push(error.message);
+        });
+      });
+    }
     await page.send('Emulation.setDeviceMetricsOverride', {
       width: 390,
       height: 844,
@@ -925,6 +951,11 @@ async function run() {
       });
       if (bootState.result?.value) break;
       await new Promise((resolveWait) => setTimeout(resolveWait, 150));
+    }
+
+    if (process.env.E2E_CONTRAST === '1') {
+      await (await import('./audit-contrast.mjs')).runContrastAudit(page);
+      return;
     }
 
     const initial = await page.send('Runtime.evaluate', {
