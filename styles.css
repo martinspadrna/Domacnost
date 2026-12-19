@@ -16823,6 +16823,17 @@ html .reading-meter-balance.warn strong, html .readings-cost-card b.warn {
 }
 html .subscription-pay-row.paid b { color: var(--good); }
 html:not([data-theme="dark"]) .subscription-debtor-name { color: #805000 !important; }
+
+/* Small edit controls must retain a contrasting surface in both themes. */
+html[data-theme] .tiny-ghost-btn {
+  color: var(--text);
+  background: var(--readable-field);
+  border-color: var(--line);
+}
+html[data-theme] .tiny-ghost-btn:hover {
+  color: var(--text);
+  background: var(--readable-surface);
+}
 html .consumption-chart-head span, html .shopping-kind-heading em { opacity: 1; }
 html .shopping-listonic-item.done, html .notebook-task-card.done { opacity: 1; }
 /* Fade the surface of adjacent-month days, not the text inside them. */
